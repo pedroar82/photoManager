@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos</title>
+  <link rel="icon" type="image/png" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <link rel="stylesheet" href="/static/vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="side-scroll">
+      <div class="side-title">Photos</div>
+      <nav>
+        <a href="#/library" data-nav="library"><i data-icon="library"></i>Library</a>
+        <a href="#/favorites" data-nav="favorites"><i data-icon="heart"></i>Favorites</a>
+        <a href="#/places" data-nav="places"><i data-icon="pin"></i>Places</a>
+        <a href="#/people" data-nav="people"><i data-icon="people"></i>People</a>
+        <a href="#/videos" data-nav="videos"><i data-icon="video"></i>Videos</a>
+        <a href="#/live" data-nav="live"><i data-icon="live"></i>Live Photos</a>
+      </nav>
+      <div class="side-section">
+        <span>Albums</span>
+        <button class="icon-btn" id="new-album-btn" title="New album"><i data-icon="plus"></i></button>
+      </div>
+      <nav id="album-nav"></nav>
+      <div class="side-section"><span>On this PC</span></div>
+      <nav>
+        <a href="#/folders" data-nav="folders"><i data-icon="folder"></i>Folders</a>
+      </nav>
+      <div class="side-section"><span>Utilities</span></div>
+      <nav>
+        <a href="#/duplicates" data-nav="duplicates"><i data-icon="duplicate"></i>Duplicates<span class="count" id="dup-count"></span></a>
+      </nav>
+    </div>
+    <div id="side-footer">
+      <a href="#/settings" data-nav="settings"><i data-icon="gear"></i>Settings</a>
+      <div id="index-status"></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="toolbar">
+      <div class="tb-left">
+        <h1 id="view-title">Library</h1>
+        <div id="view-sub"></div>
+      </div>
+      <div class="tb-center" id="tb-center"></div>
+      <div class="tb-right">
+        <input type="range" id="zoom" min="90" max="320" value="170" title="Zoom">
+        <button class="btn" id="select-btn">Select</button>
+        <div class="search-wrap">
+          <i class="search-ico" data-icon="search"></i>
+          <input id="search" type="search" placeholder="Search: cat, beach 2024, Lisbon..." autocomplete="off">
+        </div>
+      </div>
+    </header>
+    <section id="content"></section>
+  </main>
+
+  <div id="selbar" hidden>
+    <span id="sel-count"></span>
+    <div class="sel-actions">
+      <button data-act="fav" title="Favorite (F)"><i data-icon="heart"></i>Favorite</button>
+      <button data-act="album"><i data-icon="albumAdd"></i>Add to Album</button>
+      <button data-act="move"><i data-icon="folder"></i>Move to Folder</button>
+      <button data-act="cover" hidden><i data-icon="star"></i>Make Key Photo</button>
+      <button data-act="unalbum" hidden><i data-icon="minus"></i>Remove from Album</button>
+      <button data-act="delete" class="danger"><i data-icon="trash"></i>Delete</button>
+      <button data-act="cancel" class="primary">Done</button>
+    </div>
+  </div>
+
+  <div id="viewer" hidden>
+    <div class="v-top">
+      <button class="v-btn" data-v="close" title="Close (Esc)"><i data-icon="close"></i></button>
+      <div class="v-title"><b id="v-date"></b><span id="v-time"></span></div>
+      <div class="v-tools">
+        <button class="v-btn v-live" data-v="live" id="v-live" title="Play Live Photo (Space)" hidden><i data-icon="live"></i>LIVE</button>
+        <button class="v-btn" data-v="fav" id="v-fav" title="Favorite (F)"><i data-icon="heart"></i></button>
+        <button class="v-btn" data-v="album" title="Add to album"><i data-icon="albumAdd"></i></button>
+        <button class="v-btn" data-v="info" id="v-info-btn" title="Info (I)"><i data-icon="info"></i></button>
+        <button class="v-btn" data-v="delete" title="Delete (Del)"><i data-icon="trash"></i></button>
+      </div>
+    </div>
+    <div class="v-body">
+      <div class="v-stage" id="v-stage"></div>
+      <button class="v-nav prev" data-v="prev" title="Previous (Left arrow)"><i data-icon="chevL"></i></button>
+      <button class="v-nav next" data-v="next" title="Next (Right arrow)"><i data-icon="chevR"></i></button>
+      <aside class="v-info" id="v-info" hidden></aside>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast"></div>
+
+  <script src="/static/vendor/leaflet.js"></script>
+  <script src="/static/vendor/markercluster.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pillow==13.0.0
+pillow-heif==1.9.0
+rawpy==0.28.0
+ExifRead==3.5.1
+reverse_geocoder==1.5.1
+pycountry==26.2.16
+Send2Trash==2.2.0
+numpy==2.5.5
+imageio-ffmpeg==0.8.2
+torch==2.15.0
+open_clip_torch==4.2.2
+opencv-python-headless==5.1.0.95
+pywebview==6.2.1
